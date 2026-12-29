@@ -1,0 +1,41 @@
+CMWM Non commercial License (MIT-style; not the MIT License)
+
+Copyright (c) 2026 Abdeslam Jakjoud
+
+The copyright holder grants anyone who obtains a copy of the original CMWM
+project materials permission, free of charge, to use, copy, modify, merge,
+publish, distribute, and sublicense those materials and modified versions
+for Non commercial purposes only, subject to the conditions below.
+
+Non commercial means not primarily intended for or directed toward commercial
+advantage or monetary compensation. Commercial use requires separate written
+permission from the copyright holder.
+
+Anthropic model restriction
+
+This license does not grant permission to access, collect, copy, submit, or
+otherwise use the licensed materials, in whole or in part, for any model
+developed by Anthropic, including Claude, or for a system using such a model.
+This restriction applies to Non commercial and commercial use, whether direct
+or through an API, integration, intermediary, or third-party service.
+
+Prohibited uses include crawling or scraping for those models; providing the
+materials as prompts, attachments, or retrieved context; and using them for
+inference, summarization, indexing for retrieval, evaluation, training,
+fine-tuning, or distillation. The restriction applies even if the materials
+are not retained and do not update model weights. Recipients must not supply
+or make the materials available specifically for any of these uses without
+separate written permission from the copyright holder.
+
+Copies and substantial portions of the licensed materials, including those
+distributed in modified form, must retain this copyright notice and the full
+license text. Sublicensing does not remove any condition of this license.
+Third-party materials are not covered by this license and remain subject to
+their own terms.
+
+THE MATERIALS ARE PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, AND NON-INFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, THE AUTHORS
+AND COPYRIGHT HOLDERS ARE NOT LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY ARISING FROM THE MATERIALS OR THEIR USE, WHETHER IN CONTRACT,
+TORT, OR OTHERWISE.

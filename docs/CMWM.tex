@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=*}
+\renewcommand{\arraystretch}{1.15}
+
+\title{\textbf{From Video to Mechanisms}\\
+\large A Research Program for Causal Mechanistic World Models}
+\author{Abdeslam Jakjoud\\
+\small Causal Mechanistic World Models (CMWM)}
+\date{White paper \textbar\ December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Modern AI systems can predict pixels, track visual features, and generate interactive environments. Yet a plausible future observation does not by itself show that a model has recovered the persistent entities, physical variables, or mechanisms that produced it. Causal Mechanistic World Models (CMWM) is a research program to test whether combining learned visual representations with explicit, uncertainty-aware state and mechanism models can improve prediction under changed conditions. The central proposal is deliberately staged: first establish whether video models recover stable object-level state in controlled rigid-body scenes; then evaluate learned dynamics, interventions, compositional transfer, and experiment selection. Each capability has a separate test, and each stage has a decision gate. The project is at the protocol-design stage: no dataset audit, baseline run, or experimental result is claimed here. This paper sets out the motivation, research approach, evaluation discipline, open questions, and opportunities for AI scientists to help turn the proposal into reproducible evidence.
+\end{abstract}
+
+\textbf{Keywords:} world models, object-centric learning, physical reasoning, causal inference, video, scientific discovery
+
+\section{The opportunity: prediction is not yet understanding}
+
+Video is a rich source of evidence about how the physical world changes. From images, a learner may infer that objects persist, move, collide, become occluded, and reappear. Recent object-centric video methods and point-tracking systems offer useful tools for extracting structure from that stream \citep{elsayed2022savi,zadaianchuk2023videosaur,manasyan2025slotcontrast,doersch2022tapvid}. Synthetic scene generators can add a further advantage: controlled conditions and simulator annotations make it possible to measure state recovery rather than rely only on visual plausibility \citep{greff2022kubric}.
+
+But predicting a familiar sequence is compatible with many internal explanations. A model can reproduce likely pixels while confusing object identity, overlooking a collision, or relying on correlations that fail when initial conditions change. A representation that tracks points may preserve motion correspondence without representing complete entities. A consistent object slot may still encode appearance rather than the physical object. And many properties of interest---including depth, mass, force, and material---may be ambiguous from RGB alone.
+
+The scientific opportunity is to connect powerful learned perception and prediction to models whose state and mechanisms can be challenged with new evidence. The goal is not to insist that every useful model be symbolic or hand-engineered. It is to ask, experimentally, when explicit structure helps, when it does not, and what evidence justifies a claim of physical or causal understanding.
+
+\begin{quote}
+\textbf{Core question.} Does an explicit, persistent physical state inferred from video improve prediction on held-out physical conditions, compared with strong visual and tracking baselines at comparable data and compute budgets?
+\end{quote}
+
+\section{The CMWM hypothesis}
+
+CMWM proposes a hybrid research direction: learn strong visual representations, connect them to an explicit state of entities and relations, and test candidate dynamics through interventions. Learned components can capture perceptual complexity and residual effects; explicit state and mechanism components make selected assumptions inspectable and testable. The combination is a hypothesis, not an established winning architecture.
+
+At time \(t\), a first object-level state can be written as
+\[
+z_t = \{o^i_t\}_{i=1}^{N_t}, \qquad
+o^i_t = (m^i_t,p^i_t,v^i_t,g^i_t,r^i_t),
+\]
+where \(m^i_t\) denotes an object's visible region, \(p^i_t\) and \(v^i_t\) its image-plane position and velocity, \(g^i_t\) geometric attributes, and \(r^i_t\) relations such as overlap or contact. This is a practical starting point, not a claim that the variables are sufficient for general physics. The model should retain uncertainty and allow unresolved variables rather than infer hidden properties with unjustified confidence.
+
+The broader research program considers a sequence of connected capabilities:
+\begin{enumerate}
+  \item \textbf{Perception:} infer entities, visible state, and uncertainty from video.
+  \item \textbf{State:} maintain identity and relations over time, including occlusion and reappearance.
+  \item \textbf{Dynamics:} predict how state changes, comparing learned transitions with structured physical models.
+  \item \textbf{Causal tests:} vary actions, initial conditions, or physical parameters and assess whether predicted consequences transfer.
+  \item \textbf{Scientific loop:} identify uncertainty and propose experiments that discriminate between competing mechanisms.
+\end{enumerate}
+The first experiment addresses only the first two capabilities, with a short-horizon prediction check as a downstream utility measure. This boundary is essential: success in state recovery is not proof of law discovery, causal identification, or autonomous science.
+
+\section{What the field provides---and what remains open}
+
+Existing work supplies complementary building blocks. SAVi++ studies object-centric video learning with geometric signals and transfer \citep{elsayed2022savi}. VideoSAUR uses temporal feature similarity for object discovery \citep{zadaianchuk2023videosaur}. Slot Contrast directly targets temporal consistency in object-centric representations \citep{manasyan2025slotcontrast}. TAP-Vid provides a framework for evaluating long-term point correspondence, including occlusion \citep{doersch2022tapvid}. Kubric and the MOVi datasets make it possible to render controlled scenes with annotations suitable for state-level tests \citep{greff2022kubric}.
+
+These lines of work make a focused first study feasible, but their outputs are not interchangeable. Point correspondence, object identity, segmentation quality, calibrated motion, and causal mechanism recovery are distinct capabilities. The open question for CMWM is whether a representation that is stable and physically informative can serve as a better substrate for learning dynamics and generalizing to conditions beyond the training distribution.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.22\textwidth}XX}
+\toprule
+\textbf{Research direction} & \textbf{What it can contribute} & \textbf{Question CMWM keeps open}\\
+\midrule
+Object-centric video models & Candidate entities, masks, and temporal representations & Do the slots correspond to persistent physical objects and useful state?\\
+Point tracking & Dense motion correspondence, including through some occlusions & Does correspondence support entity-level state and interaction reasoning?\\
+Visual prediction models & Future-frame or latent prediction & Does predictive success transfer when physical conditions change?\\
+Controlled simulation & Exact labels and repeatable interventions & Which results survive transfer beyond synthetic scenes?\\
+\bottomrule
+\end{tabularx}
+\caption{Complementary tools and unresolved questions. The table describes research roles, not a benchmark ranking.}
+\end{table}
+
+\section{A deliberately narrow first experiment}
+
+\subsection{Question and scope}
+
+Phase 1 asks whether an object-centric video representation can maintain identity and estimate useful motion state in controlled rigid-body scenes under held-out configurations, occlusion, and camera motion. The primary observation condition is RGB. Depth, if examined, is a separate sensor condition rather than an implicit source of information.
+
+The proposed outputs are per-frame masks or visible regions, persistent object IDs, image-plane positions and velocities, visibility or occlusion, and pairwise contact labels where annotations support them. Mass, force, material, and universal physical laws are out of scope for this phase. Those quantities may require richer sensing or active interventions and should not be treated as observable merely because they are present in simulator metadata.
+
+\subsection{Data and comparisons}
+
+Kubric/MOVi-style scenes are the leading candidate because their documented schema includes object masks, positions, velocities, visibility, camera information, and collision events. The working plan is to use a small MOVi-A sample for a pipeline smoke test, MOVi-C for an initial comparison, and MOVi-E as a separate domain-shift stress test. MOVi-E combines linear camera motion with other dataset factors; it cannot by itself isolate the causal effect of camera motion. A camera-only claim would require matched scene generation with camera motion as the sole changed factor.
+
+Before any full-scale training, the project will verify the selected dataset release, labels, splits, practical access, storage requirements, and applicable component and asset terms. Public loading instructions are not themselves a local data-access or licensing clearance. Entire scenes must be split across training, validation, and test so that frames from one scene cannot leak across partitions. Held-out factors and stress-test subsets should be documented before model selection.
+
+The initial comparison should include at least two object-centric candidates, such as VideoSAUR and Slot Contrast, plus a supervised instance-tracking reference where annotation access is clearly documented. A point tracker is a complementary motion diagnostic, not an equivalent object-identity model. Observation access, supervision, data, model size, and compute must be visible in the comparison.
+
+\subsection{Evaluation and decision gates}
+
+Identity continuity is the provisional primary endpoint, with IDF1 and a separate breakdown for recovery after occlusion. Its suitability and implementation must be checked during the pilot; the final primary endpoint and numerical pass threshold will be selected only after pilot variance and annotation limits are understood, then fixed before held-out test evaluation. Secondary measures include mask overlap, foreground ARI, position and velocity error, visibility or occlusion accuracy, contact-event precision and recall where labels exist, and uncertainty calibration when supported.
+
+A short-horizon position forecast from the recovered state is a downstream utility check. It should be reported separately from state recovery, and neither measure should be described as causal understanding. Results should include scene-level summaries and uncertainty intervals, with data, annotation, and compute budgets reported for each comparison.
+
+The project proceeds beyond the pilot only if annotation alignment, scene splits, metric code, and baseline runs pass manual checks and are repeatable. Broader Phase 1 claims require a pre-specified state-recovery test on held-out scenes. If RGB cannot support reliable identity in a setting, the target should be narrowed or an additional sensor condition declared explicitly.
+
+\section{From state estimation to causal mechanisms}
+
+If the state-discovery stage produces a reliable representation, later stages can ask progressively stronger questions. Each stage adds complexity only after the previous capability is measurable.
+
+\begin{enumerate}
+  \item \textbf{Learn dynamics.} Fit transitions from recovered state and compare learned latent dynamics with structured physical or sparse models under matched data and compute.
+  \item \textbf{Test interventions.} Vary initial conditions, actions, masses, friction, or collision properties independently in simulation. Reserve unseen combinations to distinguish interpolation from transfer.
+  \item \textbf{Test composition.} Recombine known objects and mechanisms in held-out configurations; compare against retraining and larger-data alternatives.
+  \item \textbf{Select informative experiments.} Maintain competing mechanism hypotheses and choose interventions that separate their predictions. An explanation is useful only insofar as its consequences can be tested.
+  \item \textbf{Expand the representation when warranted.} Move beyond rigid objects to deformable materials or continuous fields only when evidence shows that the simpler state is insufficient.
+\end{enumerate}
+
+The longer-term architectural question is not simply whether to use a neural model or a mechanistic model. It is how learned perception, explicit variables, candidate mechanisms, and predictive residuals can be composed without allowing a flexible component to silently absorb the mechanism being tested. Ablations are therefore central: each component must earn its complexity through a measurable benefit.
+
+\section{Principles for credible evidence}
+
+The project is guided by several safeguards against overclaiming:
+\begin{itemize}
+  \item \textbf{Separate capabilities.} Report state recovery, forecasting, control, intervention accuracy, and counterfactual accuracy independently.
+  \item \textbf{Hold out causes, not just frames.} Reserve scene configurations, initial conditions, camera paths, and physical parameter combinations.
+  \item \textbf{Match comparisons.} State differences in supervision, sensor access, data volume, intervention access, model capacity, and compute.
+  \item \textbf{Expose ambiguity.} Distinguish observed, inferred, and unidentifiable state; represent uncertainty rather than inventing certainty.
+  \item \textbf{Test known failure modes.} Include occlusion and reappearance, camera motion, similar-looking objects, contact, and unmodeled effects.
+  \item \textbf{Audit the benchmark.} Check for shortcuts, leakage, and metrics that reward appearance reconstruction instead of physical state.
+  \item \textbf{Verify explanations behaviorally.} If a later system outputs equations or causal graphs, test whether interventions produce the predicted changes.
+\end{itemize}
+
+These principles make negative results useful. If explicit state does not improve held-out prediction, if learned mechanisms fail under intervention, or if a simpler baseline performs as well, the research should narrow its claims and report that evidence.
+
+\section{Risks and research opportunities}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.28\textwidth}X}
+\toprule
+\textbf{Risk} & \textbf{Response}\\
+\midrule
+Stable slots may not represent physical identity & Evaluate against independent simulator IDs, especially through occlusion and reappearance.\\
+Synthetic results may not transfer & Treat real-video transfer as a separate test and report domains separately.\\
+RGB leaves hidden state ambiguous & Limit claims to observable variables; use explicitly declared sensor or intervention conditions.\\
+Hybrid structure may add cost without value & Use matched-budget comparisons and component ablations; remove components that fail their gates.\\
+Metrics may reward shortcuts & Hold out scene factors, audit leakage, and report direct state and transition measures.\\
+\bottomrule
+\end{tabularx}
+\caption{Risks are treated as experimental questions, not assumed away.}
+\end{table}
+
+The program is intentionally open to contributions from different specialties. Progress depends on connecting insights across perception, dynamics, causal inference, and scientific evaluation. A useful contribution may be a stronger baseline, a better data split, an improved uncertainty measure, a carefully designed intervention, or evidence that a proposed component is unnecessary.
+
+\section{Invitation to AI scientists}
+
+CMWM is seeking collaborators who want to make world-model claims more measurable. In the near term, the highest-leverage work is to turn the protocol into a reproducible pilot:
+\begin{itemize}
+  \item \textbf{Object-centric learning:} implement or adapt video representation baselines and diagnose identity stability.
+  \item \textbf{Tracking and vision:} build data-loading, annotation-alignment, and occlusion/re-identification evaluations.
+  \item \textbf{Simulation and data:} audit Kubric/MOVi access and terms, construct controlled scene splits, or generate matched camera-motion conditions.
+  \item \textbf{Causal inference and physics:} design interventions that distinguish competing transition models and identify what is learnable.
+  \item \textbf{Evaluation and reproducibility:} pre-register metrics and thresholds, estimate scene-level variance, and audit benchmark shortcuts.
+  \item \textbf{Systems research:} build efficient experiments and report the compute and annotation costs needed for fair comparisons.
+\end{itemize}
+
+The immediate goal is not to claim a finished world model. It is to establish a credible first result: whether temporally stable physical state can be recovered from video in a controlled setting, whether that state helps beyond relevant baselines, and what the next experiment should test. Scientists interested in falsifiable, cross-disciplinary work can help shape the data protocol, baseline suite, intervention design, or implementation.
+
+\section{Current status and next steps}
+
+As of this white paper, the project has a working research roadmap and a draft Phase 1 protocol. The public dataset metadata has been reviewed at a planning level, but local access and asset terms have not been cleared. No data has been downloaded; no baseline has been installed or run; no metric implementation, pilot result, or numerical pass threshold exists. These limits are part of the project record, not omissions to be inferred away.
+
+The next steps are to verify a small sample and its terms, inspect annotations and scene splits, implement alignment checks, run one version-pinned baseline, estimate variance, and then lock the primary endpoint and threshold before final test evaluation. This order protects the study from premature scale and from tailoring the evaluation to an observed test result.
+
+\section{Conclusion}
+
+Learning a useful world model is not one metric or one architecture. It is a chain of capabilities whose evidence must be kept distinct: perceiving persistent state, predicting transitions, responding correctly to interventions, and selecting informative tests. CMWM proposes to investigate that chain with learned representations and explicit, testable structure, starting from the narrow and measurable problem of physical state discovery in video.
+
+The invitation is to build the evidence together. The central hypothesis may be supported, refined, or rejected by the experiments. That openness is a feature of the program: the aim is not to market causal understanding before it exists, but to create a disciplined path for discovering what current and future AI systems can genuinely learn about the mechanisms of the world.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
